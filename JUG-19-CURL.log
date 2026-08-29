@@ -1,0 +1,44 @@
+BASE=http://127.0.0.1:8080
+host=hds-cxhi3z7g03rt time=2026-08-29T02:06:10Z
+
+/api/ai/status 200 application/json
+/api/pipeline 200 application/json
+/api/models 200 application/json
+/api/source 200 application/json
+/api/connectors 200 application/json
+/api/jobs 200 application/json
+/api/webhooks/linear 200 application/json
+
+--- /api/ai/status ---
+--- /api/ai/status ---
+{
+  "ok": true,
+  "provider": "xAI",
+  "available": true,
+  "keys": {
+    "Gemini": false,
+    "OpenRouter": false,
+    "Venice": false,
+    "OpenAI": false,
+    "xAI": true
+  }
+}
+--- /api/models families/recipe ---
+families ['ESRGAN', 'Real-ESRGAN', 'SwinIR', 'LFESR']
+recipe hlky/RealESRGAN_x2plus
+--- /api/source batch.py ---
+fileCount 4 True sample ['gigapixel/batch.py', 'elan/model.py', 'card_enhancer/rewards.py', 'configs/elan_x2.yml']
+--- /api/webhooks/linear contract ---
+{'ok': True, 'contract': {'path': '/api/webhooks/linear', 'method': 'POST', 'docs': 'https://linear.app/developers/webhooks', 'secretPresent': False, 'resourceTypes': ['Issue', 'Comment', 'IssueLabel', 'Attachment', 'Reaction', 'Project', 'ProjectUpdate', 'Document', 'Initiative', 'InitiativeUpdate', 'Cycle', 'Customer', 'CustomerNeed', 'User', 'IssueSLA', 'OAuthApp'], 'retries': [{'attempt': 1, 'delay': '1 minute'}, {'attempt': 2, 'delay': '1 hour'}, {'attempt': 3, 'delay': '6 hours'}], 'hmac': 'HMAC-SHA256 hex of raw body → Linear-Signature', 'freshness': 'webhookTimestamp within 60s', 'respond': 'HTTP 200 within 5s', 'createMutation': 'mutation {\n  webhookCreate(input: {\n    url: "https://YOUR_HOST/api/webhooks/linear"\n    teamId: "bc805575-ad97-4c4a-b316-e42c2ad05ed4"\n    resourceTypes: ["Issue", "Comment", "Project"]\n    label: "Card Enhancer Jobs"\n  }) {\n    success\n    webhook { id enabled }\n  }\n}', 'teamId': 'bc805575-ad97-4c4a-b316-e42c2ad05ed4', 'projectId': 'a6160086-387d-46cd-9611-08686d638a83', 'deliveries': 0}}
+contract keys ['path', 'method', 'docs', 'secretPresent', 'resourceTypes', 'retries', 'hmac', 'freshness', 'respond', 'createMutation', 'teamId', 'projectId']
+--- unsigned POST ---
+POST /api/webhooks/linear 200 application/json
+{'ok': True, 'id': '202b1866-3b8c-4093-8a8b-25a5be005e61'}
+--- github.io APIs (must 404 or HTML) ---
+github.io /api/ai/status 404 text/html; charset=utf-8
+github.io /api/pipeline 404 text/html; charset=utf-8
+github.io /api/models 404 text/html; charset=utf-8
+github.io /api/source 404 text/html; charset=utf-8
+github.io /api/connectors 404 text/html; charset=utf-8
+github.io /api/jobs 404 text/html; charset=utf-8
+github.io /api/webhooks/linear 404 text/html; charset=utf-8
